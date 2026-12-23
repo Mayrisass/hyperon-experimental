@@ -1,7 +1,7 @@
 [build-system]
 # setuptools >68.0.0 is incompatible with macos-13
 # urllib3 >=2.1.0 is incompatible with Conan 2.13
-requires = ["setuptools==68.0.0", "conan==2.16.1", "urllib3==2.0.7", "cmake==3.24", "setuptools_scm[toml]==8.2.0"]
+requires = ["setuptools==84.1.0", "conan==2.16.1", "urllib3==2.8.0", "cmake==3.24", "setuptools_scm[toml]==8.2.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -30,7 +30,7 @@ metta-py = "hyperon.metta:main"
 [project.optional-dependencies]
 dev = [
     "build==0.10.0",
-    "pytest==7.3.2",
+    "pytest==9.0.3",
 ]
 
 [tool.setuptools]
@@ -42,5 +42,5 @@ before-all = "sh -c ./python/install-hyperonc.sh"
 # There is no Rust toolchain is available for musllinux-i686 environment.
 # Other musllinux platforms are opted out to decrease the build time.
 skip = "*musllinux*"
-test-requires = ["pytest==7.3.2"]
+test-requires = ["pytest==9.0.3"]
 test-command = "pytest {project}/python/tests"
